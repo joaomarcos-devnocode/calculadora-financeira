@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Distribuição Financeira</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --system-background: #f5f5f7;
+            --surface: #ffffff;
+            --secondary-surface: #f8f9fa;
+            --primary: #007AFF;
+            --primary-hover: #0056CC;
+            --success: #34C759;
+            --danger: #FF3B30;
+            --warning: #FF9500;
+            --text-primary: #1D1D1F;
+            --text-secondary: #86868B;
+            --text-tertiary: #AEAEB2;
+            --border: #E5E5EA;
+            --border-light: #F2F2F7;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            --shadow-light: 0 2px 12px rgba(0, 0, 0, 0.04);
+            --ios-card-radius: 16px;
+            --ios-element-radius: 12px;
+        }
+
+        [data-theme="dark"] {
+            --system-background: #000000;
+            --surface: #1C1C1E;
+            --secondary-surface: #2C2C2E;
+            --primary: #0A84FF;
+            --primary-hover: #409CFF;
+            --success: #30D158;
+            --danger: #FF453A;
+            --warning: #FF9F0A;
+            --text-primary: #FFFFFF;
+            --text-secondary: #98989D;
+            --text-tertiary: #6C6C70;
+            --border: #38383A;
+            --border-light: #2C2C2E;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+            --shadow-light: 0 2px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background-color: var(--system-background);
+            color: var(--text-primary);
+            line-height: 1.5;
+            padding: 20px;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--surface);
+            border-radius: var(--ios-card-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        header {
+            padding: 40px 40px 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+        
+        h1 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        
+        .description {
+            font-weight: 400;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .input-section {
+            margin-bottom: 40px;
+            background-color: var(--surface);
+            border-radius: var(--ios-card-radius);
+            padding: 24px;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .input-group {
+            margin-bottom: 24px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+        
+        .input-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            color: var(--text-tertiary);
+            font-size: 1.2rem;
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 16px 16px 16px 50px;
+            border: 2px solid var(--border);
+            border-radius: var(--ios-element-radius);
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            background-color: var(--surface);
+            color: var(--text-primary);
+        }
+        
+        input[type="number"]:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.1);
+        }
+        
+        .btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: var(--ios-element-radius);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #30a14e;
+            transform: translateY(-1px);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #d70015;
+            transform: translateY(-1px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--border);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--border-light);
+            transform: translateY(-1px);
+        }
+        
+        .add-category {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            background-color: var(--secondary-surface);
+            padding: 20px;
+            border-radius: var(--ios-card-radius);
+        }
+        
+        .add-category input {
+            flex: 1;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--ios-element-radius);
+            font-size: 1rem;
+            background-color: var(--surface);
+            color: var(--text-primary);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 32px;
+            border-radius: var(--ios-card-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+        }
+        
+        th, td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        th {
+            background-color: var(--secondary-surface);
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background-color: var(--border-light);
+        }
+        
+        .category-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+        
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--secondary-surface);
+            border-radius: 10px;
+            color: var(--primary);
+        }
+        
+        .percentage-input {
+            width: 80px;
+            padding: 10px 12px;
+            border: 2px solid var(--border);
+            border-radius: var(--ios-element-radius);
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+            transition: border-color 0.2s;
+            background-color: var(--surface);
+            color: var(--text-primary);
+        }
+        
+        .percentage-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .category-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .total-row {
+            font-weight: 700;
+            background-color: var(--secondary-surface);
+        }
+        
+        .total-row td {
+            padding: 24px 20px;
+            font-size: 1.1rem;
+        }
+        
+        .balance-section {
+            background-color: var(--secondary-surface);
+            padding: 28px;
+            border-radius: var(--ios-card-radius);
+            margin-top: 24px;
+        }
+        
+        .balance-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .balance-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 8px;
+        }
+        
+        .balance-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .alert {
+            padding: 16px 20px;
+            border-radius: var(--ios-element-radius);
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+        
+        .alert-danger {
+            background-color: rgba(255, 59, 48, 0.08);
+            color: var(--danger);
+            border-left: 4px solid var(--danger);
+        }
+        
+        .alert-info {
+            background-color: rgba(0, 122, 255, 0.08);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .alert-success {
+            background-color: rgba(52, 199, 89, 0.08);
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+        
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            justify-content: flex-end;
+        }
+        
+        .section-title {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rebalance-info {
+            background-color: rgba(255, 149, 0, 0.08);
+            color: var(--warning);
+            border-left: 4px solid var(--warning);
+            padding: 12px 16px;
+            border-radius: var(--ios-element-radius);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .fixed-indicator {
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.1rem;
+        }
+
+        .fixed-indicator.fixed {
+            color: var(--success);
+        }
+
+        .fixed-indicator:hover {
+            transform: scale(1.1);
+        }
+
+        .category-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .fixed-badge {
+            background-color: var(--success);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .ios-segment {
+            display: flex;
+            background-color: var(--secondary-surface);
+            border-radius: var(--ios-element-radius);
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+
+        .segment-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .segment-btn.active {
+            background-color: var(--surface);
+            color: var(--primary);
+            box-shadow: var(--shadow-light);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 16px;
+            }
+            
+            header {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 24px;
+            }
+            
+            th, td {
+                padding: 16px 12px;
+            }
+            
+            .add-category {
+                flex-direction: column;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .category-actions {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <h1><i class="fas fa-chart-pie"></i> Distribuição Financeira</h1>
+            <p class="description">Organize seus recursos de forma inteligente e equilibrada</p>
+        </header>
+        
+        <div class="content">
+            <div class="alert alert-danger" id="percentageAlert">
+                <i class="fas fa-exclamation-triangle"></i> A soma das porcentagens excede 100%!
+            </div>
+            
+            <div class="alert alert-info" id="rebalanceAlert">
+                <i class="fas fa-info-circle"></i> As categorias foram rebalanceadas para acomodar a nova categoria.
+            </div>
+            
+            <div class="alert alert-success" id="saveAlert">
+                <i class="fas fa-check-circle"></i> Alterações salvas com sucesso!
+            </div>
+
+            <div class="rebalance-info" id="rebalanceInfo">
+                <i class="fas fa-sync-alt"></i> Categorias fixadas mantêm seus valores durante rebalanceamento
+            </div>
+            
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="totalValue">Valor Total Recebido</label>
+                    <div class="input-container">
+                        <div class="input-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <input type="number" id="totalValue" placeholder="0,00" min="0" step="0.01">
+                    </div>
+                </div>
+            </section>
+            
+            <section class="categories-section">
+                <h2 class="section-title"><i class="fas fa-list"></i> Categorias de Distribuição</h2>
+                
+                <div class="ios-segment">
+                    <button class="segment-btn active" id="viewAllBtn">Todas</button>
+                    <button class="segment-btn" id="viewFixedBtn">Fixadas</button>
+                    <button class="segment-btn" id="viewUnfixedBtn">Não Fixadas</button>
+                </div>
+                
+                <table id="categoriesTable">
+                    <thead>
+                        <tr>
+                            <th>Categoria</th>
+                            <th>Porcentagem</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categoriesBody">
+                        <!-- Categorias serão inseridas aqui via JavaScript -->
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td>Total</td>
+                            <td id="totalPercentage">100%</td>
+                            <td id="totalValueCell">R$ 0,00</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                
+                <div class="add-category">
+                    <input type="text" id="newCategoryName" placeholder="Nome da nova categoria">
+                    <input type="number" id="newCategoryPercentage" placeholder="%" min="0" max="100" step="0.1">
+                    <button class="btn btn-success" id="addCategoryBtn"><i class="fas fa-plus"></i> Adicionar</button>
+                </div>
+                
+                <div class="controls">
+                    <button class="btn btn-outline" id="resetBtn"><i class="fas fa-undo"></i> Restaurar Padrão</button>
+                    <button class="btn btn-primary" id="saveBtn"><i class="fas fa-save"></i> Salvar Alterações</button>
+                </div>
+            </section>
+            
+            <section class="balance-section">
+                <div class="balance-title"><i class="fas fa-wallet"></i> Saldo em Conta</div>
+                <div class="balance-value" id="balanceValue">R$ 0,00</div>
+                <p class="balance-description">Soma de: Despesas, Essenciais Fixos e Margem de Segurança</p>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Categorias iniciais
+        const initialCategories = [
+            { name: "Dívidas", percentage: 35, icon: "fa-credit-card", fixed: false },
+            { name: "Reserva", percentage: 20, icon: "fa-piggy-bank", fixed: false },
+            { name: "Investimentos", percentage: 10, icon: "fa-chart-line", fixed: false },
+            { name: "Despesas", percentage: 15, icon: "fa-shopping-cart", fixed: false },
+            { name: "Essenciais Fixos", percentage: 7, icon: "fa-home", fixed: false },
+            { name: "Margem de Segurança", percentage: 13, icon: "fa-shield-alt", fixed: false }
+        ];
+
+        // Categorias que compõem o saldo em conta
+        const balanceCategories = ["Despesas", "Essenciais Fixos", "Margem de Segurança"];
+
+        // Chaves para armazenamento no localStorage
+        const STORAGE_KEY = "financialDistributionCalculator";
+        const THEME_KEY = "financialCalculatorTheme";
+
+        let categories = [];
+        let currentTheme = 'light';
+        let isRebalancing = false;
+        let currentView = 'all';
+
+        // Inicializar a aplicação
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            loadFromStorage();
+            renderCategories();
+            setupEventListeners();
+            updateCalculations();
+            showRebalanceInfo();
+        });
+
+        // Mostrar informação sobre rebalanceamento
+        function showRebalanceInfo() {
+            const rebalanceInfo = document.getElementById('rebalanceInfo');
+            rebalanceInfo.style.display = 'block';
+            setTimeout(() => {
+                rebalanceInfo.style.display = 'none';
+            }, 5000);
+        }
+
+        // Carregar tema do localStorage
+        function loadTheme() {
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            if (savedTheme) {
+                currentTheme = savedTheme;
+                document.documentElement.setAttribute('data-theme', currentTheme);
+                updateThemeIcon();
+            }
+        }
+
+        // Atualizar ícone do tema
+        function updateThemeIcon() {
+            const themeIcon = document.querySelector('#themeToggle i');
+            if (currentTheme === 'dark') {
+                themeIcon.className = 'fas fa-sun';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+            }
+        }
+
+        // Alternar tema
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            localStorage.setItem(THEME_KEY, currentTheme);
+            updateThemeIcon();
+        }
+
+        // Carregar dados do localStorage
+        function loadFromStorage() {
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            
+            if (savedData) {
+                try {
+                    const parsedData = JSON.parse(savedData);
+                    categories = parsedData.categories || [];
+                    
+                    // Se não há categorias salvas, usar as iniciais
+                    if (categories.length === 0) {
+                        categories = [...initialCategories];
+                    }
+                    
+                    // Carregar valor total salvo
+                    if (parsedData.totalValue) {
+                        document.getElementById('totalValue').value = parsedData.totalValue;
+                    }
+                    
+                    console.log('Dados carregados do cache local');
+                } catch (e) {
+                    console.error('Erro ao carregar dados do cache:', e);
+                    categories = [...initialCategories];
+                }
+            } else {
+                categories = [...initialCategories];
+            }
+        }
+
+        // Salvar dados no localStorage
+        function saveToStorage() {
+            const totalValue = document.getElementById('totalValue').value;
+            
+            const dataToSave = {
+                categories: categories,
+                totalValue: totalValue,
+                lastSaved: new Date().toISOString()
+            };
+            
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToSave));
+                showSaveAlert();
+                console.log('Dados salvos no cache local');
+            } catch (e) {
+                console.error('Erro ao salvar dados no cache:', e);
+            }
+        }
+
+        // Mostrar alerta de salvamento
+        function showSaveAlert() {
+            const saveAlert = document.getElementById('saveAlert');
+            saveAlert.style.display = 'flex';
+            
+            setTimeout(() => {
+                saveAlert.style.display = 'none';
+            }, 3000);
+        }
+
+        // Renderizar categorias na tabela
+        function renderCategories() {
+            const categoriesBody = document.getElementById('categoriesBody');
+            categoriesBody.innerHTML = '';
+            
+            const filteredCategories = categories.filter(category => {
+                if (currentView === 'all') return true;
+                if (currentView === 'fixed') return category.fixed;
+                if (currentView === 'unfixed') return !category.fixed;
+                return true;
+            });
+            
+            filteredCategories.forEach((category, index) => {
+                const originalIndex = categories.findIndex(c => c.name === category.name);
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="category-name">
+                            <div class="category-icon">
+                                <i class="fas ${category.icon}"></i>
+                            </div>
+                            ${category.name}
+                            ${category.fixed ? '<span class="fixed-badge">FIXADA</span>' : ''}
+                        </div>
+                    </td>
+                    <td>
+                        <input type="number" class="percentage-input" value="${category.percentage.toFixed(1)}" 
+                               min="0" max="100" step="0.1" data-index="${originalIndex}">
+                    </td>
+                    <td class="category-value">R$ 0,00</td>
+                    <td>
+                        <div class="category-actions">
+                            <i class="fas fa-thumbtack fixed-indicator ${category.fixed ? 'fixed' : ''}" 
+                               data-index="${originalIndex}" title="${category.fixed ? 'Desfixar categoria' : 'Fixar categoria'}"></i>
+                            ${category.name !== "Dívidas" && category.name !== "Reserva" && 
+                              category.name !== "Investimentos" && category.name !== "Despesas" && 
+                              category.name !== "Essenciais Fixos" && category.name !== "Margem de Segurança" 
+                              ? `<button class="btn btn-danger remove-btn" data-index="${originalIndex}">
+                                    <i class="fas fa-trash"></i>
+                                 </button>` 
+                              : ''}
+                        </div>
+                    </td>
+                `;
+                
+                categoriesBody.appendChild(row);
+            });
+            
+            // Adicionar event listeners para os inputs de porcentagem
+            document.querySelectorAll('.percentage-input').forEach(input => {
+                input.addEventListener('input', handlePercentageChange);
+                input.addEventListener('change', () => saveToStorage());
+            });
+            
+            // Adicionar event listeners para os botões de fixar
+            document.querySelectorAll('.fixed-indicator').forEach(icon => {
+                icon.addEventListener('click', handleToggleFixed);
+            });
+            
+            // Adicionar event listeners para os botões de remover
+            document.querySelectorAll('.remove-btn').forEach(button => {
+                button.addEventListener('click', handleRemoveCategory);
+            });
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Toggle de tema
+            document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+            
+            // Segment buttons
+            document.getElementById('viewAllBtn').addEventListener('click', () => switchView('all'));
+            document.getElementById('viewFixedBtn').addEventListener('click', () => switchView('fixed'));
+            document.getElementById('viewUnfixedBtn').addEventListener('click', () => switchView('unfixed'));
+            
+            // Input do valor total
+            const totalValueInput = document.getElementById('totalValue');
+            totalValueInput.addEventListener('input', updateCalculations);
+            totalValueInput.addEventListener('change', () => saveToStorage());
+            
+            // Botão para adicionar categoria
+            document.getElementById('addCategoryBtn').addEventListener('click', handleAddCategory);
+            
+            // Botão para salvar
+            document.getElementById('saveBtn').addEventListener('click', saveToStorage);
+            
+            // Botão para restaurar padrão
+            document.getElementById('resetBtn').addEventListener('click', handleReset);
+            
+            // Permitir adicionar categoria com Enter
+            document.getElementById('newCategoryPercentage').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleAddCategory();
+                }
+            });
+        }
+
+        // Alternar entre visualizações
+        function switchView(view) {
+            currentView = view;
+            
+            // Atualizar botões ativos
+            document.querySelectorAll('.segment-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`view${view.charAt(0).toUpperCase() + view.slice(1)}Btn`).classList.add('active');
+            
+            // Re-renderizar categorias
+            renderCategories();
+            updateCalculations();
+        }
+
+        // Atualizar cálculos quando o valor total ou porcentagens mudam
+        function updateCalculations() {
+            const totalValue = parseFloat(document.getElementById('totalValue').value) || 0;
+            const totalPercentage = calculateTotalPercentage();
+            
+            // Verificar se a soma das porcentagens excede 100%
+            if (totalPercentage > 100) {
+                document.getElementById('percentageAlert').style.display = 'flex';
+            } else {
+                document.getElementById('percentageAlert').style.display = 'none';
+            }
+            
+            // Atualizar valores das categorias
+            categories.forEach((category, index) => {
+                const value = (totalValue * category.percentage) / 100;
+                const inputElements = document.querySelectorAll('.percentage-input');
+                if (inputElements[index]) {
+                    const row = inputElements[index].closest('tr');
+                    if (row) {
+                        const valueCell = row.querySelector('.category-value');
+                        if (valueCell) {
+                            valueCell.textContent = formatCurrency(value);
+                        }
+                    }
+                }
+            });
+            
+            // Atualizar total
+            document.getElementById('totalValueCell').textContent = formatCurrency(totalValue);
+            document.getElementById('totalPercentage').textContent = `${totalPercentage.toFixed(1)}%`;
+            
+            // Calcular e atualizar saldo em conta
+            updateBalance(totalValue);
+        }
+
+        // Calcular a soma total das porcentagens
+        function calculateTotalPercentage() {
+            return categories.reduce((total, category) => total + category.percentage, 0);
+        }
+
+        // Atualizar o saldo em conta
+        function updateBalance(totalValue) {
+            let balance = 0;
+            
+            categories.forEach(category => {
+                if (balanceCategories.includes(category.name)) {
+                    balance += (totalValue * category.percentage) / 100;
+                }
+            });
+            
+            document.getElementById('balanceValue').textContent = formatCurrency(balance);
+        }
+
+        // Lidar com mudança nas porcentagens - REBALANCEAMENTO INTELIGENTE
+        function handlePercentageChange(e) {
+            if (isRebalancing) return;
+            
+            const changedIndex = parseInt(e.target.dataset.index);
+            const newPercentage = parseFloat(e.target.value) || 0;
+            
+            // Evitar valores negativos
+            if (newPercentage < 0) {
+                e.target.value = 0;
+                return;
+            }
+            
+            // Evitar valores acima de 100
+            if (newPercentage > 100) {
+                e.target.value = 100;
+                return;
+            }
+            
+            isRebalancing = true;
+            
+            // Calcular a diferença em relação ao valor anterior
+            const oldPercentage = categories[changedIndex].percentage;
+            const difference = newPercentage - oldPercentage;
+            
+            // Atualizar a categoria modificada
+            categories[changedIndex].percentage = newPercentage;
+            
+            // Rebalancear apenas as categorias não fixadas
+            rebalanceUnfixedCategories(changedIndex, difference);
+            
+            // Atualizar a interface
+            updateCategoryInputs();
+            updateCalculations();
+            
+            // Salvar automaticamente
+            saveToStorage();
+            
+            isRebalancing = false;
+        }
+
+        // Rebalancear apenas categorias não fixadas
+        function rebalanceUnfixedCategories(changedIndex, difference) {
+            if (difference === 0) return;
+            
+            // Obter categorias não fixadas que podem ser ajustadas (todas exceto a modificada)
+            const adjustableCategories = categories.filter((category, index) => 
+                index !== changedIndex && !category.fixed
+            );
+            
+            // Se não há categorias ajustáveis, não fazer nada
+            if (adjustableCategories.length === 0) return;
+            
+            // Calcular a porcentagem total das categorias ajustáveis
+            const totalAdjustablePercentage = adjustableCategories.reduce((total, category) => total + category.percentage, 0);
+            
+            if (totalAdjustablePercentage === 0) return;
+            
+            // Ajustar proporcionalmente as categorias não fixadas
+            adjustableCategories.forEach(category => {
+                const adjustment = (category.percentage / totalAdjustablePercentage) * -difference;
+                category.percentage = Math.max(0, category.percentage + adjustment);
+            });
+            
+            // Garantir que não há valores negativos e o total é 100%
+            normalizePercentages();
+        }
+
+        // Normalizar porcentagens para garantir que somam 100%
+        function normalizePercentages() {
+            const totalFixed = categories.filter(c => c.fixed).reduce((sum, c) => sum + c.percentage, 0);
+            const totalUnfixed = categories.filter(c => !c.fixed).reduce((sum, c) => sum + c.percentage, 0);
+            const availablePercentage = 100 - totalFixed;
+            
+            if (totalUnfixed > 0) {
+                const adjustmentFactor = availablePercentage / totalUnfixed;
+                categories.filter(c => !c.fixed).forEach(category => {
+                    category.percentage = category.percentage * adjustmentFactor;
+                });
+            }
+        }
+
+        // Atualizar os inputs das categorias na interface
+        function updateCategoryInputs() {
+            document.querySelectorAll('.percentage-input').forEach((input, index) => {
+                if (index < categories.length) {
+                    input.value = categories[index].percentage.toFixed(1);
+                }
+            });
+        }
+
+        // Alternar estado de fixação
+        function handleToggleFixed(e) {
+            const index = parseInt(e.target.dataset.index);
+            categories[index].fixed = !categories[index].fixed;
+            
+            // Re-renderizar para atualizar o ícone
+            renderCategories();
+            updateCalculations();
+            
+            // Salvar automaticamente
+            saveToStorage();
+        }
+
+        // Adicionar nova categoria
+        function handleAddCategory() {
+            const nameInput = document.getElementById('newCategoryName');
+            const percentageInput = document.getElementById('newCategoryPercentage');
+            
+            const name = nameInput.value.trim();
+            const percentage = parseFloat(percentageInput.value) || 0;
+            
+            if (!name) {
+                alert('Por favor, insira um nome para a categoria.');
+                return;
+            }
+            
+            if (percentage <= 0) {
+                alert('Por favor, insira uma porcentagem válida (maior que 0).');
+                return;
+            }
+            
+            // Verificar se já existe uma categoria com esse nome
+            if (categories.some(cat => cat.name.toLowerCase() === name.toLowerCase())) {
+                alert('Já existe uma categoria com esse nome.');
+                return;
+            }
+            
+            // Rebalancear as categorias existentes não fixadas
+            rebalanceCategoriesForNew(percentage);
+            
+            // Adicionar nova categoria
+            categories.push({
+                name: name,
+                percentage: percentage,
+                icon: 'fa-folder',
+                fixed: false
+            });
+            
+            // Mostrar alerta de rebalanceamento
+            document.getElementById('rebalanceAlert').style.display = 'flex';
+            setTimeout(() => {
+                document.getElementById('rebalanceAlert').style.display = 'none';
+            }, 5000);
+            
+            // Limpar inputs
+            nameInput.value = '';
+            percentageInput.value = '';
+            
+            // Atualizar a tabela e cálculos
+            renderCategories();
+            updateCalculations();
+            
+            // Salvar no cache
+            saveToStorage();
+        }
+
+        // Rebalancear categorias para acomodar nova categoria
+        function rebalanceCategoriesForNew(newPercentage) {
+            // Calcular a porcentagem disponível para as categorias existentes não fixadas
+            const availablePercentage = 100 - newPercentage - 
+                categories.filter(c => c.fixed).reduce((sum, c) => sum + c.percentage, 0);
+            
+            // Calcular a porcentagem total atual das categorias existentes não fixadas
+            const currentTotalUnfixed = categories.filter(c => !c.fixed).reduce((total, category) => total + category.percentage, 0);
+            
+            if (currentTotalUnfixed > 0) {
+                // Recalcular cada categoria não fixada mantendo a proporção
+                categories.filter(c => !c.fixed).forEach(category => {
+                    category.percentage = (category.percentage / currentTotalUnfixed) * availablePercentage;
+                });
+            }
+        }
+
+        // Remover categoria
+        function handleRemoveCategory(e) {
+            const index = parseInt(e.target.closest('.remove-btn').dataset.index);
+            const removedPercentage = categories[index].percentage;
+            
+            categories.splice(index, 1);
+            
+            // Rebalancear as categorias restantes não fixadas
+            rebalanceAfterRemoval(removedPercentage);
+            
+            renderCategories();
+            updateCalculations();
+            
+            // Salvar no cache
+            saveToStorage();
+        }
+
+        // Rebalancear após remoção de categoria
+        function rebalanceAfterRemoval(removedPercentage) {
+            // Recalcular cada categoria não fixada para distribuir a porcentagem removida
+            const totalUnfixed = categories.filter(c => !c.fixed).reduce((sum, c) => sum + c.percentage, 0);
+            
+            if (totalUnfixed > 0) {
+                categories.filter(c => !c.fixed).forEach(category => {
+                    category.percentage = (category.percentage / totalUnfixed) * (100 - 
+                        categories.filter(c => c.fixed).reduce((sum, c) => sum + c.percentage, 0));
+                });
+            }
+        }
+
+        // Restaurar configurações padrão
+        function handleReset() {
+            if (confirm('Tem certeza que deseja restaurar as configurações padrão? Isso irá apagar todas as suas categorias personalizadas.')) {
+                categories = [...initialCategories];
+                document.getElementById('totalValue').value = '';
+                
+                renderCategories();
+                updateCalculations();
+                
+                // Limpar o cache
+                localStorage.removeItem(STORAGE_KEY);
+                
+                console.log('Configurações restauradas para o padrão');
+            }
+        }
+
+        // Formatar valor em moeda brasileira
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(value);
+        }
+    </script>
+</body>
+</html>
